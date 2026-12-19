@@ -1,69 +1,86 @@
-import Image from "next/image";
+const navigation = ["Nav 1", "Nav 2", "Nav 3", "Nav 4"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen bg-[#fafafa] text-[#383838]">
+      {/* Header */}
+      <header className="h-9 border-b border-[#eeeeee] bg-[#f5f5f5]">
+        <div className="mx-auto flex h-full max-w-[800px] items-center justify-between px-3">
+          <div
+            className="h-[14px] w-[62px] bg-[#c5c5c5]"
+            aria-label="Logo placeholder"
+          />
+
+          <nav className="hidden items-center gap-6 sm:flex">
+            {navigation.map((item) => (
+              <a
+                key={item}
+                href="#"
+                className="text-[9px] text-[#777] hover:text-black"
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="/login"
+              className="text-[9px] text-[#333] hover:text-black"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Sign in
+            </a>
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="/login"
+              className="rounded-[2px] bg-[#222] px-3 py-[5px] text-[9px] text-white hover:bg-[#444]"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Join as a Creator
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </header>
+
+      {/* Hero */}
+      <section className="mx-auto flex max-w-[800px] flex-col items-center px-5 pb-16 pt-[48px] text-center">
+        <p className="mb-3 text-[8px] tracking-[1.2px] text-[#999]">
+          PLACEHOLDER EYEBROW TEXT
+        </p>
+
+        <h1 className="max-w-[440px] text-[28px] font-bold leading-[1.15] text-[#383838] sm:text-[28px]">
+          Lo-Fi Dummy Headline Goes Here
+        </h1>
+
+        <p className="mt-3 max-w-[380px] text-[11px] leading-[1.35] text-[#888]">
+          Placeholder supporting copy for the dummy landing page. This
+          text stands in for real messaging until content is finalized.
+        </p>
+
+        <div className="mt-3 flex items-center gap-2">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/login"
+            className="rounded-[2px] bg-[#4a4a4a] px-4 py-[6px] text-[9px] text-white transition-colors hover:bg-[#333]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            Get Started
           </a>
+
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#preview"
+            className="rounded-[2px] border border-[#d5d5d5] bg-white px-4 py-[6px] text-[9px] text-[#666] transition-colors hover:bg-[#f5f5f5]"
           >
-            Documentation
+            Learn More
           </a>
         </div>
-      </main>
-    </div>
+
+        {/* Image placeholder */}
+        <div
+          id="preview"
+          className="mt-3 flex aspect-[557/258] w-full max-w-[557px] items-center justify-center bg-[#d9d9d9]"
+        >
+          <span className="text-[8px] text-[#999]">
+            IMAGE PLACEHOLDER
+          </span>
+        </div>
+      </section>
+    </main>
   );
 }
